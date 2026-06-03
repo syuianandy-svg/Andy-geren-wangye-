@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy___林煜菁 | 三维动画创作者</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Andy<span class="logo-accent">___</span>林煜菁</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#videos" class="nav-link">Videos</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <iframe
+          class="hero-bilibili"
+          src="https://player.bilibili.com/player.html?bvid=BV1xxxxxxxx&page=1&autoplay=1&muted=1&high_quality=1&danmaku=0&controls=0"
+          scrolling="no"
+          frameborder="0"
+          allowfullscreen
+          title="背景视频"
+        ></iframe>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-content reveal">
+        <h1 class="hero-title">
+          <span class="hero-title-en">I create videos that tell stories.</span>
+          <span class="hero-title-zh">用影像表达想法的人</span>
+        </h1>
+        <p class="hero-subtitle">短视频创作者 / 视觉设计 / 三维动画</p>
+        <div class="hero-showcase">
+          <div class="hero-media hero-media-image">
+            <img src="hero-image.jpg.png" alt="视觉作品展示" loading="eager">
+            <span class="hero-media-label">Visual Design</span>
+          </div>
+        </div>
+        <a href="#videos" class="btn btn-primary hero-cta">
+          <span>Watch My Work</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <section class="section videos-section" id="videos">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">My Videos</h2>
+          <p class="section-subtitle">作品展示 · 点击卡片播放</p>
+        </div>
+        <div class="video-slider-wrapper reveal">
+          <button class="slider-btn slider-btn-prev" id="sliderPrev" aria-label="上一组">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="video-slider" id="videoSlider"></div>
+          <button class="slider-btn slider-btn-next" id="sliderNext" aria-label="下一组">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <p class="slider-hint">← 拖动或滚轮滑动浏览 →</p>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-image-wrap">
+            <img src="about-photo.jpg" alt="Andy___林煜菁" class="about-photo" loading="lazy">
+            <div class="about-image-ring"></div>
+          </div>
+          <div class="about-content">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-name">Andy___林煜菁</p>
+            <p class="about-role">三维动画 · 视觉创作者</p>
+            <p class="about-text">
+              专注于用三维动画与影像语言讲述故事，将抽象概念转化为可感知的视觉体验。
+              作品风格偏向现代简约与科技感，追求画面中的空间感与情绪张力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Find Me Online</h2>
+          <p class="section-subtitle">联系我</p>
+        </div>
+        <div class="social-links reveal" id="socialLinks"></div>
+        <p class="contact-reveal reveal" id="contactReveal" hidden aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Andy___林煜菁</p>
+      <p class="footer-tagline">Made with ❤️ · 用镜头记录每一个瞬间</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="关闭">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 class="modal-title" id="modalTitle">作品播放</h3>
+      <div class="modal-video-wrap" id="modalMediaWrap"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
